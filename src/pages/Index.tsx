@@ -236,6 +236,7 @@ const Index = () => {
               {tab === "games" && <GamesHub />}
               {tab === "journey" && <JourneyPage />}
               {tab === "sermons" && <SermonsPage />}
+              {tab === "ai" && <AIComfortChat onClose={() => setTab("home")} />}
             </motion.div>
           )}
         </AnimatePresence>
