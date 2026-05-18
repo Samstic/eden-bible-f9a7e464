@@ -240,7 +240,7 @@ const AIComfortChat = ({ onClose }: { onClose: () => void }) => {
       {/* Header with avatar */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
-          <EdenAvatar mood={currentMood} isTyping={isLoading} />
+          <EdenAvatar mood={currentMood} isTyping={isLoading} size={48} animated={false} />
           <div>
             <h2 className="font-display text-lg text-foreground">Eden AI</h2>
             <p className="font-body text-[10px] text-muted-foreground capitalize">
@@ -263,7 +263,7 @@ const AIComfortChat = ({ onClose }: { onClose: () => void }) => {
             transition={{ duration: 0.25 }}
             className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"} gap-2`}
           >
-            {msg.role === "assistant" && <EdenAvatar mood={currentMood} isTyping={false} />}
+            {msg.role === "assistant" && <EdenAvatar mood={currentMood} isTyping={false} animated={false} />}
             <div
               className={`max-w-[80%] rounded-2xl px-4 py-3 font-body text-sm leading-relaxed ${
                 msg.role === "user"
@@ -281,7 +281,7 @@ const AIComfortChat = ({ onClose }: { onClose: () => void }) => {
         ))}
         {isLoading && messages[messages.length - 1]?.role === "user" && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start gap-2">
-            <EdenAvatar mood={currentMood} isTyping={true} />
+            <EdenAvatar mood={currentMood} isTyping={true} animated={false} />
             <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl rounded-bl-md px-4 py-3 shadow-soft">
               <div className="flex gap-1.5">
                 <motion.span animate={{ y: [0, -4, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0 }} className="w-2 h-2 rounded-full bg-primary/40" />
