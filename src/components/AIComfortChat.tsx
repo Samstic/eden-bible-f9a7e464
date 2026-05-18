@@ -33,44 +33,84 @@ function detectMood(text: string): EdenMood {
   return "serious";
 }
 
-const moodConfig: Record<EdenMood, { mouth: string; eyeScale: number; blush: number; color: string }> = {
-  happy: { mouth: "M19 28 C21 32, 27 32, 29 28", eyeScale: 1, blush: 0.4, color: "hsl(var(--primary))" },
-  serious: { mouth: "M20 29 L28 29", eyeScale: 1.1, blush: 0.15, color: "hsl(var(--primary))" },
-  comforting: { mouth: "M20 29 C22 31, 26 31, 28 29", eyeScale: 0.9, blush: 0.3, color: "hsl(var(--accent))" },
-  celebratory: { mouth: "M18 27 C21 33, 27 33, 30 27", eyeScale: 1.2, blush: 0.5, color: "hsl(var(--primary))" },
+const moodConfig: Record<EdenMood, { mouth: string; eyeScale: number; blush: number; wave: boolean }> = {
+  happy:       { mouth: "M18 30 Q24 35 30 30", eyeScale: 1,   blush: 0.45, wave: true  },
+  serious:     { mouth: "M20 31 Q24 33 28 31", eyeScale: 1.05, blush: 0.2,  wave: false },
+  comforting:  { mouth: "M19 31 Q24 34 29 31", eyeScale: 0.95, blush: 0.35, wave: false },
+  celebratory: { mouth: "M17 29 Q24 36 31 29", eyeScale: 1.15, blush: 0.55, wave: true  },
 };
 
-const EdenAvatar = ({ mood, isTyping }: { mood: EdenMood; isTyping: boolean }) => {
+const EdenAvatar = ({
+  mood, isTyping, size = 40, animated = true,
+}: { mood: EdenMood; isTyping: boolean; size?: number; animated?: boolean }) => {
   const cfg = moodConfig[mood];
+  const floatAnim = animated ? (isTyping ? { y: [0, -2.5, 0] } : { y: [0, -2, 0] }) : { y: 0 };
+  const waveAnim = animated && cfg.wave ? { rotate: [0, -22, 8, -22, 0] } : { rotate: 0 };
   return (
     <motion.div
-      animate={isTyping ? { y: [0, -2, 0] } : { y: [0, -1.5, 0] }}
-      transition={{ duration: isTyping ? 2 : 5, repeat: Infinity, ease: "easeInOut" }}
+      animate={floatAnim}
+      transition={{ duration: isTyping ? 1.8 : 4.5, repeat: animated ? Infinity : 0, ease: "easeInOut" }}
       className="flex-shrink-0"
     >
-      <div className="relative">
-        {/* soft halo */}
-        <div className="absolute inset-0 rounded-full bg-gradient-gold-glow opacity-40 blur-md" />
-        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" className="relative">
-          <circle cx="24" cy="24" r="20" fill="hsl(var(--accent))" />
-          <circle cx="24" cy="24" r="20" fill="url(#avatarGrad)" />
-          <circle cx="14" cy="28" r="2.5" fill="hsl(var(--primary))" opacity={cfg.blush * 0.7} />
-          <circle cx="34" cy="28" r="2.5" fill="hsl(var(--primary))" opacity={cfg.blush * 0.7} />
-          <motion.g animate={{ scaleY: [1, 0.08, 1] }} transition={{ duration: 0.18, repeat: Infinity, repeatDelay: 5.5, ease: "easeInOut" }} style={{ transformOrigin: "24px 22px" }}>
-            <ellipse cx="18" cy="22" rx="2.2" ry={2.2 * cfg.eyeScale} fill="hsl(var(--primary))" />
-            <ellipse cx="30" cy="22" rx="2.2" ry={2.2 * cfg.eyeScale} fill="hsl(var(--primary))" />
+      <div className="relative" style={{ width: size, height: size }}>
+        {/* warm golden halo */}
+        <div className="absolute inset-0 rounded-full bg-gradient-gold-glow opacity-50 blur-md" />
+        <svg width={size} height={size} viewBox="0 0 48 48" fill="none" className="relative">
+          {/* body / face */}
+          <circle cx="24" cy="24" r="18" fill="hsl(40 80% 65%)" />
+          <circle cx="24" cy="24" r="18" fill="url(#avatarGrad)" />
+          {/* warm cheeks */}
+          <circle cx="14" cy="28" r="2.8" fill="hsl(18 60% 55%)" opacity={cfg.blush * 0.65} />
+          <circle cx="34" cy="28" r="2.8" fill="hsl(18 60% 55%)" opacity={cfg.blush * 0.65} />
+          {/* gentle round eyes (no harsh ellipses) */}
+          <motion.g
+            animate={animated ? { scaleY: [1, 0.1, 1] } : { scaleY: 1 }}
+            transition={{ duration: 0.2, repeat: animated ? Infinity : 0, repeatDelay: 5, ease: "easeInOut" }}
+            style={{ transformOrigin: "24px 23px" }}
+          >
+            <circle cx="18" cy="23" r={2 * cfg.eyeScale} fill="hsl(25 35% 14%)" />
+            <circle cx="30" cy="23" r={2 * cfg.eyeScale} fill="hsl(25 35% 14%)" />
+            {/* tiny shine */}
+            <circle cx="18.7" cy="22.3" r="0.6" fill="white" />
+            <circle cx="30.7" cy="22.3" r="0.6" fill="white" />
           </motion.g>
-          <motion.path d={cfg.mouth} stroke="hsl(var(--primary))" strokeWidth="1.6" strokeLinecap="round" fill="none" animate={{ d: cfg.mouth }} transition={{ duration: 0.6, ease: "easeInOut" }} />
-          {mood === "celebratory" && (
+          {/* soft warm smile */}
+          <motion.path
+            d={cfg.mouth}
+            stroke="hsl(25 35% 14%)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            fill="none"
+            animate={{ d: cfg.mouth }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+          />
+          {/* LEFT hand (waving) */}
+          <motion.g
+            animate={waveAnim}
+            transition={{ duration: 1.6, repeat: animated && cfg.wave ? Infinity : 0, repeatDelay: 2.5, ease: "easeInOut" }}
+            style={{ transformOrigin: "8px 30px" }}
+          >
+            <circle cx="6" cy="30" r="3.4" fill="hsl(40 80% 65%)" stroke="hsl(40 50% 45%)" strokeWidth="0.6" />
+          </motion.g>
+          {/* RIGHT hand (rests / gestures) */}
+          <motion.g
+            animate={animated ? { y: [0, -1.2, 0] } : { y: 0 }}
+            transition={{ duration: 3, repeat: animated ? Infinity : 0, ease: "easeInOut" }}
+            style={{ transformOrigin: "40px 30px" }}
+          >
+            <circle cx="42" cy="30" r="3.4" fill="hsl(40 80% 65%)" stroke="hsl(40 50% 45%)" strokeWidth="0.6" />
+          </motion.g>
+          {/* sparkle for celebratory */}
+          {mood === "celebratory" && animated && (
             <motion.g animate={{ opacity: [0, 0.9, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
-              <circle cx="12" cy="12" r="1.2" fill="hsl(var(--primary))" />
-              <circle cx="36" cy="10" r="1" fill="hsl(var(--primary))" />
-              <circle cx="8" cy="18" r="0.8" fill="hsl(var(--primary))" />
+              <circle cx="10" cy="10" r="1.1" fill="hsl(40 90% 60%)" />
+              <circle cx="38" cy="9" r="0.9" fill="hsl(40 90% 60%)" />
+              <circle cx="6" cy="18" r="0.7" fill="hsl(40 90% 60%)" />
             </motion.g>
           )}
           <defs>
             <radialGradient id="avatarGrad" cx="0.35" cy="0.3" r="0.75">
-              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.55" />
+              <stop offset="0%" stopColor="hsl(40 95% 80%)" stopOpacity="0.85" />
               <stop offset="100%" stopColor="transparent" />
             </radialGradient>
           </defs>
