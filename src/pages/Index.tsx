@@ -175,7 +175,7 @@ const Index = () => {
         onAction={handleDrawerAction}
       />
 
-      <FloatingAssistant onTap={() => setShowAIChat(true)} />
+      {tab !== "ai" && !showAIChat && <FloatingAssistant onTap={() => setTab("ai")} />}
 
       <main className="px-5 py-6">
         <AnimatePresence mode="wait">
