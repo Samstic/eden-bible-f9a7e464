@@ -8,6 +8,7 @@ const speechMap: Record<AppTab, string> = {
   games: "Ready to play? Let's go! 🎮",
   journey: "Keep that streak alive! 🔥",
   sermons: "Let's study the Word together! 🎤",
+  ai: "I'm here for you. ✨",
 };
 
 interface EdenMascotProps {
