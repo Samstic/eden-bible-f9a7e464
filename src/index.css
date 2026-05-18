@@ -6,134 +6,136 @@
 
 @layer base {
   :root {
-    /* Premium Navy + Gold + Cream identity */
-    --background: 40 33% 96%;          /* warm cream #F7F4EE */
-    --foreground: 218 45% 12%;         /* deep navy text */
+    /* Premium Espresso + Gold + Cream identity — no blue, no purple */
+    --background: 38 38% 95%;          /* warm cream #F6F1E6 */
+    --foreground: 25 22% 13%;          /* deep espresso text */
 
-    --card: 0 0% 100%;                 /* soft white */
-    --card-foreground: 218 45% 12%;
+    --card: 40 45% 98%;
+    --card-foreground: 25 22% 13%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 218 45% 12%;
+    --popover: 40 45% 98%;
+    --popover-foreground: 25 22% 13%;
 
-    --primary: 40 62% 57%;             /* rich gold #D4A64F */
-    --primary-foreground: 218 70% 14%;
+    --primary: 40 70% 52%;             /* rich gold */
+    --primary-foreground: 25 30% 10%;
 
-    --secondary: 40 25% 92%;           /* cream secondary */
-    --secondary-foreground: 218 45% 18%;
+    --secondary: 36 30% 90%;
+    --secondary-foreground: 25 22% 16%;
 
-    --muted: 40 20% 93%;
-    --muted-foreground: 218 12% 42%;   /* refined gray #8A8A8A-ish */
+    --muted: 36 22% 91%;
+    --muted-foreground: 25 10% 38%;
 
-    --accent: 218 70% 14%;             /* deep royal navy #0A1D3A */
-    --accent-foreground: 40 62% 70%;
+    --accent: 25 30% 14%;              /* warm espresso */
+    --accent-foreground: 40 70% 70%;
 
     --destructive: 0 65% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 18% 88%;
-    --input: 40 18% 88%;
-    --ring: 40 62% 57%;
+    --border: 36 22% 85%;
+    --input: 36 22% 85%;
+    --ring: 40 70% 52%;
 
     --radius: 1.125rem;
 
     /* Brand essentials */
-    --navy: 218 70% 14%;
-    --navy-deep: 218 75% 9%;
-    --gold: 40 62% 57%;
-    --gold-soft: 40 70% 78%;
-    --gold-glow: 40 80% 60%;
-    --cream: 40 33% 96%;
+    --espresso: 25 30% 12%;
+    --espresso-deep: 25 35% 8%;
+    --gold: 40 70% 52%;
+    --gold-soft: 40 80% 78%;
+    --gold-glow: 40 90% 60%;
+    --cream: 38 38% 95%;
+    --terracotta: 18 55% 48%;
+    --sage: 75 18% 45%;
 
-    /* Mood (kept, retuned to navy/gold harmony) */
-    --warm-glow: 40 80% 60%;
-    --warm-deep: 218 75% 9%;
-    --serene: 210 35% 50%;
-    --joy: 42 75% 55%;
-    --peace: 160 25% 42%;
-    --comfort: 14 45% 50%;
-    --hope: 40 62% 57%;
+    /* Mood (warmer harmony) */
+    --warm-glow: 40 90% 60%;
+    --warm-deep: 25 35% 8%;
+    --serene: 75 18% 45%;
+    --joy: 42 80% 55%;
+    --peace: 75 22% 42%;
+    --comfort: 18 55% 50%;
+    --hope: 40 70% 55%;
 
-    /* Premium gradients */
-    --gradient-sunrise: linear-gradient(135deg, hsl(218 70% 14%), hsl(218 60% 22%) 60%, hsl(40 62% 57%));
-    --gradient-warm: linear-gradient(180deg, hsl(40 33% 97%), hsl(40 28% 93%));
-    --gradient-golden: linear-gradient(135deg, hsl(40 62% 57% / 0.18), hsl(40 80% 60% / 0.04));
-    --gradient-navy: linear-gradient(160deg, hsl(218 70% 14%), hsl(218 75% 9%));
-    --gradient-gold-glow: radial-gradient(circle at 50% 50%, hsl(40 80% 60% / 0.35), transparent 70%);
+    /* Premium gradients (espresso + gold) */
+    --gradient-sunrise: linear-gradient(135deg, hsl(25 35% 8%), hsl(25 30% 18%) 55%, hsl(40 70% 52%));
+    --gradient-warm: linear-gradient(180deg, hsl(38 45% 96%), hsl(36 30% 90%));
+    --gradient-golden: linear-gradient(135deg, hsl(40 70% 52% / 0.2), hsl(40 90% 60% / 0.04));
+    --gradient-navy: linear-gradient(160deg, hsl(25 30% 12%), hsl(25 38% 6%));
+    --gradient-gold-glow: radial-gradient(circle at 50% 50%, hsl(40 90% 60% / 0.4), transparent 70%);
 
     /* Premium shadows */
-    --shadow-warm: 0 8px 30px -10px hsl(218 70% 14% / 0.18);
-    --shadow-soft: 0 1px 12px -3px hsl(218 70% 14% / 0.08);
-    --shadow-glow: 0 0 40px -8px hsl(40 80% 60% / 0.45);
-    --shadow-gold: 0 6px 24px -8px hsl(40 62% 57% / 0.45);
-    --shadow-navy: 0 12px 40px -12px hsl(218 70% 14% / 0.35);
-    --shadow-elevated: 0 20px 50px -20px hsl(218 70% 14% / 0.25), 0 2px 6px -1px hsl(218 70% 14% / 0.08);
+    --shadow-warm: 0 8px 30px -10px hsl(25 30% 12% / 0.2);
+    --shadow-soft: 0 1px 12px -3px hsl(25 30% 12% / 0.08);
+    --shadow-glow: 0 0 40px -8px hsl(40 90% 60% / 0.5);
+    --shadow-gold: 0 6px 24px -8px hsl(40 70% 52% / 0.5);
+    --shadow-navy: 0 12px 40px -12px hsl(25 30% 12% / 0.4);
+    --shadow-elevated: 0 20px 50px -20px hsl(25 30% 12% / 0.28), 0 2px 6px -1px hsl(25 30% 12% / 0.08);
 
     --font-display: 'Cormorant Garamond', 'DM Serif Display', Georgia, serif;
     --font-body: 'Inter', system-ui, sans-serif;
 
-    --sidebar-background: 40 33% 96%;
-    --sidebar-foreground: 218 45% 18%;
-    --sidebar-primary: 218 70% 14%;
-    --sidebar-primary-foreground: 40 33% 96%;
-    --sidebar-accent: 40 25% 92%;
-    --sidebar-accent-foreground: 218 45% 18%;
-    --sidebar-border: 40 18% 88%;
-    --sidebar-ring: 40 62% 57%;
+    --sidebar-background: 38 38% 95%;
+    --sidebar-foreground: 25 22% 18%;
+    --sidebar-primary: 25 30% 14%;
+    --sidebar-primary-foreground: 38 38% 95%;
+    --sidebar-accent: 36 30% 90%;
+    --sidebar-accent-foreground: 25 22% 18%;
+    --sidebar-border: 36 22% 85%;
+    --sidebar-ring: 40 70% 52%;
   }
 
   .dark {
-    --background: 218 75% 8%;          /* deep navy */
-    --foreground: 40 30% 92%;          /* cream text */
+    --background: 25 30% 7%;
+    --foreground: 38 35% 92%;
 
-    --card: 218 60% 12%;
-    --card-foreground: 40 30% 92%;
+    --card: 25 25% 11%;
+    --card-foreground: 38 35% 92%;
 
-    --popover: 218 60% 12%;
-    --popover-foreground: 40 30% 92%;
+    --popover: 25 25% 11%;
+    --popover-foreground: 38 35% 92%;
 
-    --primary: 40 70% 60%;             /* gold pops on navy */
-    --primary-foreground: 218 75% 8%;
+    --primary: 40 80% 60%;
+    --primary-foreground: 25 30% 7%;
 
-    --secondary: 218 45% 16%;
-    --secondary-foreground: 40 30% 90%;
+    --secondary: 25 20% 16%;
+    --secondary-foreground: 38 35% 90%;
 
-    --muted: 218 40% 14%;
-    --muted-foreground: 40 15% 65%;
+    --muted: 25 18% 14%;
+    --muted-foreground: 38 15% 65%;
 
-    --accent: 40 70% 60%;
-    --accent-foreground: 218 75% 8%;
+    --accent: 40 80% 60%;
+    --accent-foreground: 25 30% 7%;
 
     --destructive: 0 60% 40%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 218 35% 20%;
-    --input: 218 35% 20%;
-    --ring: 40 70% 60%;
+    --border: 25 18% 20%;
+    --input: 25 18% 20%;
+    --ring: 40 80% 60%;
 
-    --warm-glow: 40 80% 62%;
-    --warm-deep: 218 75% 8%;
+    --warm-glow: 40 90% 62%;
+    --warm-deep: 25 35% 7%;
 
-    --gradient-sunrise: linear-gradient(135deg, hsl(218 75% 8%), hsl(218 60% 18%) 60%, hsl(40 70% 60%));
-    --gradient-warm: linear-gradient(180deg, hsl(218 75% 8%), hsl(218 70% 11%));
-    --gradient-golden: linear-gradient(135deg, hsl(40 70% 60% / 0.2), hsl(40 80% 62% / 0.05));
-    --gradient-navy: linear-gradient(160deg, hsl(218 70% 14%), hsl(218 75% 6%));
+    --gradient-sunrise: linear-gradient(135deg, hsl(25 35% 7%), hsl(25 25% 16%) 55%, hsl(40 80% 60%));
+    --gradient-warm: linear-gradient(180deg, hsl(25 30% 7%), hsl(25 25% 10%));
+    --gradient-golden: linear-gradient(135deg, hsl(40 80% 60% / 0.22), hsl(40 90% 62% / 0.05));
+    --gradient-navy: linear-gradient(160deg, hsl(25 30% 12%), hsl(25 38% 5%));
 
-    --shadow-warm: 0 8px 30px -10px hsl(0 0% 0% / 0.5);
-    --shadow-soft: 0 1px 12px -3px hsl(0 0% 0% / 0.4);
-    --shadow-glow: 0 0 40px -8px hsl(40 80% 60% / 0.5);
-    --shadow-gold: 0 6px 24px -8px hsl(40 70% 60% / 0.55);
-    --shadow-navy: 0 12px 40px -12px hsl(0 0% 0% / 0.55);
-    --shadow-elevated: 0 20px 50px -20px hsl(0 0% 0% / 0.6), 0 2px 6px -1px hsl(0 0% 0% / 0.3);
+    --shadow-warm: 0 8px 30px -10px hsl(0 0% 0% / 0.55);
+    --shadow-soft: 0 1px 12px -3px hsl(0 0% 0% / 0.45);
+    --shadow-glow: 0 0 40px -8px hsl(40 90% 60% / 0.55);
+    --shadow-gold: 0 6px 24px -8px hsl(40 80% 60% / 0.6);
+    --shadow-navy: 0 12px 40px -12px hsl(0 0% 0% / 0.6);
+    --shadow-elevated: 0 20px 50px -20px hsl(0 0% 0% / 0.65), 0 2px 6px -1px hsl(0 0% 0% / 0.35);
 
-    --sidebar-background: 218 75% 8%;
-    --sidebar-foreground: 40 30% 90%;
-    --sidebar-primary: 40 70% 60%;
-    --sidebar-primary-foreground: 218 75% 8%;
-    --sidebar-accent: 218 45% 16%;
-    --sidebar-accent-foreground: 40 30% 90%;
-    --sidebar-border: 218 35% 20%;
-    --sidebar-ring: 40 70% 60%;
+    --sidebar-background: 25 30% 7%;
+    --sidebar-foreground: 38 35% 90%;
+    --sidebar-primary: 40 80% 60%;
+    --sidebar-primary-foreground: 25 30% 7%;
+    --sidebar-accent: 25 20% 16%;
+    --sidebar-accent-foreground: 38 35% 90%;
+    --sidebar-border: 25 18% 20%;
+    --sidebar-ring: 40 80% 60%;
   }
 }
 
@@ -143,20 +145,26 @@
   }
 
   html {
-    /* subtle ambient cream-to-white wash for premium depth */
-    background:
-      radial-gradient(ellipse at top, hsl(40 60% 92% / 0.6), transparent 60%),
-      radial-gradient(ellipse at bottom right, hsl(40 80% 80% / 0.18), transparent 55%),
-      hsl(var(--background));
+    /* Warm layered ambient + subtle paper grain + ornament dots */
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(ellipse at top, hsl(40 70% 88% / 0.55), transparent 60%),
+      radial-gradient(ellipse at bottom right, hsl(40 90% 70% / 0.18), transparent 55%),
+      radial-gradient(circle at 12% 22%, hsl(40 70% 52% / 0.06) 0 1px, transparent 2px),
+      radial-gradient(circle at 78% 65%, hsl(25 30% 14% / 0.05) 0 1px, transparent 2px),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><defs><pattern id='p' width='40' height='40' patternUnits='userSpaceOnUse'><circle cx='1' cy='1' r='0.6' fill='%23a47e3a' fill-opacity='0.08'/></pattern></defs><rect width='160' height='160' fill='url(%23p)'/></svg>");
+    background-size: auto, auto, auto, auto, 160px 160px;
     background-attachment: fixed;
   }
 
   .dark html,
   html.dark {
-    background:
-      radial-gradient(ellipse at top, hsl(218 60% 18% / 0.5), transparent 60%),
-      radial-gradient(ellipse at bottom right, hsl(40 70% 50% / 0.08), transparent 55%),
-      hsl(var(--background));
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(ellipse at top, hsl(25 30% 18% / 0.6), transparent 60%),
+      radial-gradient(ellipse at bottom right, hsl(40 80% 50% / 0.1), transparent 55%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><defs><pattern id='p' width='40' height='40' patternUnits='userSpaceOnUse'><circle cx='1' cy='1' r='0.6' fill='%23d4a64f' fill-opacity='0.06'/></pattern></defs><rect width='160' height='160' fill='url(%23p)'/></svg>");
+    background-size: auto, auto, 160px 160px;
   }
 
   body {
@@ -184,7 +192,7 @@
   }
 
   .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(40 62% 50%), hsl(40 80% 65%));
+    background: linear-gradient(135deg, hsl(40 70% 45%), hsl(40 90% 65%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -204,19 +212,34 @@
   .shadow-elevated { box-shadow: var(--shadow-elevated); }
 
   .glass {
-    background: hsl(0 0% 100% / 0.65);
+    background: hsl(40 45% 98% / 0.7);
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border: 1px solid hsl(218 30% 80% / 0.25);
+    border: 1px solid hsl(40 25% 70% / 0.3);
   }
 
   .dark .glass {
-    background: hsl(218 60% 12% / 0.55);
-    border: 1px solid hsl(40 40% 60% / 0.12);
+    background: hsl(25 25% 11% / 0.6);
+    border: 1px solid hsl(40 40% 60% / 0.14);
   }
 
   .gold-divider {
-    background: linear-gradient(90deg, transparent, hsl(40 62% 57% / 0.5), transparent);
+    background: linear-gradient(90deg, transparent, hsl(40 70% 52% / 0.55), transparent);
     height: 1px;
+  }
+
+  /* Ornamental SVG textures for cards / heroes */
+  .pattern-ornament {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23d4a64f' stroke-opacity='0.10' stroke-width='1'><path d='M60 10 L70 50 L110 60 L70 70 L60 110 L50 70 L10 60 L50 50 Z'/><circle cx='60' cy='60' r='32'/></g></svg>");
+    background-size: 180px 180px;
+  }
+
+  .pattern-cross {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='%23d4a64f' fill-opacity='0.07'><path d='M38 18 h4 v14 h14 v4 h-14 v22 h-4 v-22 h-14 v-4 h14 z'/></g></svg>");
+    background-size: 80px 80px;
+  }
+
+  .pattern-grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' seed='3'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.06'/></svg>");
   }
 }
