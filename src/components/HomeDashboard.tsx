@@ -173,18 +173,18 @@ const HomeDashboard = ({ onNavigate, onOpenAIChat, onOpenPrayerCircles, onOpenLe
           <p className="font-body text-sm text-primary-foreground/70">A peaceful word awaits you today.</p>
 
           {/* Embedded 4 trackers */}
-          <div className="grid grid-cols-4 gap-2 mt-5 pt-5 border-t border-primary/20">
+          <div className="grid grid-cols-4 gap-2 mt-5 pt-5 border-t border-white/15">
             {statCards.map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 + i * 0.05 }}
-                className="flex flex-col items-center gap-1 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 p-2.5"
+                className="flex flex-col items-center gap-1 rounded-xl bg-black/30 backdrop-blur-sm border border-white/15 p-2.5"
               >
-                <stat.icon size={16} className="text-primary" />
+                <stat.icon size={16} className="text-primary-foreground/90" />
                 <span className="font-display text-base text-primary-foreground leading-none">{stat.value}</span>
-                <span className="font-body text-[9px] text-primary-foreground/60 uppercase tracking-wider">{stat.label}</span>
+                <span className="font-body text-[9px] text-primary-foreground/70 uppercase tracking-wider">{stat.label}</span>
               </motion.div>
             ))}
           </div>
