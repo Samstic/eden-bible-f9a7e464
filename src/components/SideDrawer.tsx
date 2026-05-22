@@ -16,7 +16,9 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { User, Settings, Shield, HelpCircle, LogOut, Trash2, ShieldAlert, Trophy } from "lucide-react";
+import { User, Settings, Shield, HelpCircle, LogOut, Trash2, ShieldAlert, Trophy, Download } from "lucide-react";
+import { useInstallPrompt } from "@/hooks/useInstallPrompt";
+import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAdmin } from "@/hooks/useAdmin";
 
