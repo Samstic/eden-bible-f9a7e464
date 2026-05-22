@@ -84,22 +84,6 @@ const EdenAvatar = ({
             animate={{ d: cfg.mouth }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
           />
-          {/* LEFT hand (waving) */}
-          <motion.g
-            animate={waveAnim}
-            transition={{ duration: 1.6, repeat: animated && cfg.wave ? Infinity : 0, repeatDelay: 2.5, ease: "easeInOut" }}
-            style={{ transformOrigin: "8px 30px" }}
-          >
-            <circle cx="6" cy="30" r="3.4" fill="hsl(40 80% 65%)" stroke="hsl(40 50% 45%)" strokeWidth="0.6" />
-          </motion.g>
-          {/* RIGHT hand (rests / gestures) */}
-          <motion.g
-            animate={animated ? { y: [0, -1.2, 0] } : { y: 0 }}
-            transition={{ duration: 3, repeat: animated ? Infinity : 0, ease: "easeInOut" }}
-            style={{ transformOrigin: "40px 30px" }}
-          >
-            <circle cx="42" cy="30" r="3.4" fill="hsl(40 80% 65%)" stroke="hsl(40 50% 45%)" strokeWidth="0.6" />
-          </motion.g>
           {/* sparkle for celebratory */}
           {mood === "celebratory" && animated && (
             <motion.g animate={{ opacity: [0, 0.9, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
