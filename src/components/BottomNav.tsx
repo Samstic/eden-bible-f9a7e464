@@ -73,27 +73,42 @@ const BottomNav = ({ active, onChange }: BottomNavProps) => {
             <SmallTab key={t.id} {...t} Icon={t.icon} isActive={active === t.id} onClick={() => onChange(t.id)} />
           ))}
 
-          {/* Center E-AI button */}
+          {/* Center E-AI button — transparent like others, just larger */}
           <div className="flex-1 flex justify-center relative">
             <motion.button
               onClick={() => onChange("ai")}
-              whileTap={{ scale: 0.9 }}
+              whileTap={{ scale: 0.92 }}
               whileHover={{ scale: 1.05 }}
-              className="relative -mt-9 w-[68px] h-[68px] rounded-full flex flex-col items-center justify-center"
-              style={{
-                background: "radial-gradient(circle at 35% 30%, hsl(40 95% 70%), hsl(40 75% 50%) 65%, hsl(35 65% 38%))",
-                boxShadow:
-                  "0 12px 28px -8px hsl(40 70% 45% / 0.7), 0 0 0 4px hsl(var(--background)), inset 0 1px 0 hsl(0 0% 100% / 0.45)",
-              }}
+              className="relative -mt-6 w-[60px] h-[60px] rounded-full flex flex-col items-center justify-center"
             >
-              {/* halo glow */}
-              <motion.div
-                animate={aiActive ? {} : { scale: [1, 1.15, 1], opacity: [0.5, 0.85, 0.5] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute inset-0 rounded-full bg-gradient-gold-glow blur-md -z-10"
+              {aiActive && (
+                <motion.div
+                  layoutId="nav-active-pill"
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    background: "linear-gradient(180deg, hsl(var(--primary) / 0.22), hsl(var(--primary) / 0.08))",
+                    border: "1px solid hsl(var(--primary) / 0.45)",
+                    boxShadow: "0 8px 22px -8px hsl(var(--primary) / 0.55), inset 0 1px 0 hsl(0 0% 100% / 0.4)",
+                  }}
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              )}
+              <Sparkles
+                size={28}
+                strokeWidth={aiActive ? 2.2 : 1.7}
+                className={`relative z-10 transition-colors duration-300 ${
+                  aiActive
+                    ? "text-primary drop-shadow-[0_0_12px_hsl(var(--primary)/0.7)]"
+                    : "text-primary/80"
+                }`}
               />
-              <Sparkles size={22} className="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]" strokeWidth={2.2} />
-              <span className="text-white text-[9.5px] font-bold tracking-wider mt-0.5 drop-shadow">E-AI</span>
+              <span
+                className={`relative z-10 mt-0.5 text-[10px] font-body tracking-wider transition-colors ${
+                  aiActive ? "text-primary font-semibold" : "text-primary/80 font-medium"
+                }`}
+              >
+                E-AI
+              </span>
             </motion.button>
           </div>
 
