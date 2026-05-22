@@ -32,6 +32,7 @@ interface SideDrawerProps {
 const SideDrawer = ({ open, onClose, onOpenSettings, onAction }: SideDrawerProps) => {
   const { user } = useAuth();
   const { isAdmin } = useAdmin();
+  const { available: installAvailable, canPrompt, isIOS, promptInstall } = useInstallPrompt();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [confirmText, setConfirmText] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -42,6 +43,7 @@ const SideDrawer = ({ open, onClose, onOpenSettings, onAction }: SideDrawerProps
     { label: "Prayer Circles", icon: Shield, action: "prayer-circles" },
     ...(isAdmin ? [{ label: "Admin Dashboard", icon: ShieldAlert, action: "admin" }] : []),
     { label: "Settings", icon: Settings, action: "settings" },
+    ...(installAvailable ? [{ label: "Install App", icon: Download, action: "install" }] : []),
     { label: "Help", icon: HelpCircle, action: "help" },
     { label: "Logout", icon: LogOut, action: "logout", destructive: true },
   ];
