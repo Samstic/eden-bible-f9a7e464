@@ -8,26 +8,37 @@ import Index from "./pages/Index";
 import AuthCallback from "./pages/AuthCallback";
 import NotFound from "./pages/NotFound";
 import InstallPrompt from "@/components/InstallPrompt";
+import { useDailyNotifications } from "@/hooks/useDailyNotifications";
 
 const queryClient = new QueryClient();
+
+const AppShell = () => {
+  useDailyNotifications();
+  return (
+    <>
+      <Toaster />
+      <Sonner />
+      <InstallPrompt />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </>
+  );
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <InstallPrompt />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth/callback" element={<AuthCallback />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
+        <AppShell />
       </TooltipProvider>
     </AuthProvider>
   </QueryClientProvider>
 );
 
 export default App;
+

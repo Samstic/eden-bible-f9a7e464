@@ -189,7 +189,14 @@ const Index = () => {
             </motion.div>
           ) : showPrayerCircles ? (
             <motion.div key="prayer-circles" {...slideIn}>
-              <PrayerCircles onBack={() => setShowPrayerCircles(false)} />
+              <PrayerCircles
+                onBack={() => setShowPrayerCircles(false)}
+                onOpenVerse={(ref) => {
+                  localStorage.setItem("eden-pending-ref", ref);
+                  setShowPrayerCircles(false);
+                  setTab("read");
+                }}
+              />
             </motion.div>
           ) : showLeaderboard ? (
             <motion.div key="leaderboard" {...slideIn}>

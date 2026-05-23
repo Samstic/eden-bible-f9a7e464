@@ -1,21 +1,27 @@
 import { BibleVerse, Mood, moodEmojis, moodLabels } from "@/data/bibleVerses";
 import { getRandomVerse } from "@/data/bibleVerses";
 import { motion } from "framer-motion";
-import { RefreshCw, ArrowLeft, Share2 } from "lucide-react";
+import { RefreshCw, ArrowLeft, Share2, Sparkles, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import ReactMarkdown from "react-markdown";
 
 interface VerseDisplayProps {
   mood: Mood;
   onBack: () => void;
 }
 
+const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-comfort`;
+
 const VerseDisplay = ({ mood, onBack }: VerseDisplayProps) => {
   const [verse, setVerse] = useState<BibleVerse>(getRandomVerse(mood));
+  const [aiInterpretation, setAiInterpretation] = useState<string | null>(null);
+  const [loadingAi, setLoadingAi] = useState(false);
 
   const handleNewVerse = () => {
     setVerse(getRandomVerse(mood));
+    setAiInterpretation(null);
   };
 
   const handleShare = async () => {
@@ -25,6 +31,59 @@ const VerseDisplay = ({ mood, onBack }: VerseDisplayProps) => {
     } else {
       await navigator.clipboard.writeText(text);
       toast.success("Verse copied to clipboard!");
+    }
+  };
+
+  const fetchInterpretation = async () => {
+    if (loadingAi) return;
+    setLoadingAi(true);
+    setAiInterpretation("");
+    try {
+      const resp = await fetch(CHAT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({
+          messages: [
+            {
+              role: "user",
+              content: `I'm feeling ${moodLabels[mood].toLowerCase()}. Please give me a warm, 3-4 sentence interpretation of "${verse.text}" (${verse.reference}) speaking directly to my heart, and suggest one related verse with its reference.`,
+            },
+          ],
+        }),
+      });
+      if (!resp.ok || !resp.body) {
+        toast.error("Couldn't fetch interpretation");
+        setLoadingAi(false);
+        return;
+      }
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let acc = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let nl: number;
+        while ((nl = buffer.indexOf("\n")) !== -1) {
+          let line = buffer.slice(0, nl);
+          buffer = buffer.slice(nl + 1);
+          if (line.endsWith("\r")) line = line.slice(0, -1);
+          if (!line.startsWith("data: ")) continue;
+          const jsonStr = line.slice(6).trim();
+          if (jsonStr === "[DONE]") break;
+          try {
+            const parsed = JSON.parse(jsonStr);
+            const c = parsed.choices?.[0]?.delta?.content;
+            if (c) { acc += c; setAiInterpretation(acc); }
+          } catch {}
+        }
+      }
+    } finally {
+      setLoadingAi(false);
     }
   };
 
@@ -58,12 +117,30 @@ const VerseDisplay = ({ mood, onBack }: VerseDisplayProps) => {
         <div className="bg-gradient-golden rounded-xl p-4">
           <p className="font-body text-foreground/80 leading-relaxed">{verse.reflection}</p>
         </div>
+
+        {aiInterpretation !== null && (
+          <div className="mt-4 bg-primary/5 border border-primary/20 rounded-xl p-4">
+            <div className="flex items-center gap-2 mb-2">
+              <Sparkles size={14} className="text-primary" />
+              <span className="font-body text-[11px] text-primary font-semibold uppercase tracking-wider">
+                Eden's interpretation
+              </span>
+            </div>
+            <div className="prose prose-sm max-w-none font-body text-foreground/85 [&_p]:mb-1.5">
+              <ReactMarkdown>{aiInterpretation || "…"}</ReactMarkdown>
+            </div>
+          </div>
+        )}
       </motion.div>
 
-      <div className="flex gap-3 justify-center mt-6">
+      <div className="flex flex-wrap gap-3 justify-center mt-6">
         <Button variant="outline" size="lg" onClick={handleNewVerse} className="gap-2 font-body">
           <RefreshCw size={16} />
           Another verse
+        </Button>
+        <Button variant="outline" size="lg" onClick={fetchInterpretation} disabled={loadingAi} className="gap-2 font-body">
+          {loadingAi ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
+          AI interpretation
         </Button>
         <Button size="lg" onClick={handleShare} className="gap-2 font-body bg-primary text-primary-foreground hover:bg-primary/90">
           <Share2 size={16} />

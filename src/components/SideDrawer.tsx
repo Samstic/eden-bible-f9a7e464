@@ -16,7 +16,9 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { User, Settings, Shield, HelpCircle, LogOut, Trash2, ShieldAlert, Trophy } from "lucide-react";
+import { User, Settings, Shield, HelpCircle, LogOut, Trash2, ShieldAlert, Trophy, Download } from "lucide-react";
+import { useInstallPrompt } from "@/hooks/useInstallPrompt";
+import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAdmin } from "@/hooks/useAdmin";
 
@@ -30,6 +32,7 @@ interface SideDrawerProps {
 const SideDrawer = ({ open, onClose, onOpenSettings, onAction }: SideDrawerProps) => {
   const { user } = useAuth();
   const { isAdmin } = useAdmin();
+  const { available: installAvailable, canPrompt, isIOS, promptInstall } = useInstallPrompt();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [confirmText, setConfirmText] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -40,11 +43,30 @@ const SideDrawer = ({ open, onClose, onOpenSettings, onAction }: SideDrawerProps
     { label: "Prayer Circles", icon: Shield, action: "prayer-circles" },
     ...(isAdmin ? [{ label: "Admin Dashboard", icon: ShieldAlert, action: "admin" }] : []),
     { label: "Settings", icon: Settings, action: "settings" },
+    ...(installAvailable ? [{ label: "Install App", icon: Download, action: "install" }] : []),
     { label: "Help", icon: HelpCircle, action: "help" },
     { label: "Logout", icon: LogOut, action: "logout", destructive: true },
   ];
 
-  const handleClick = (action: string) => {
+  const handleClick = async (action: string) => {
+    if (action === "install") {
+      if (canPrompt) {
+        const ok = await promptInstall();
+        if (!ok) toast({ title: "You can install later from the menu." });
+      } else if (isIOS) {
+        toast({
+          title: "Install on iPhone",
+          description: "Tap the Share button in Safari, then choose 'Add to Home Screen'.",
+        });
+      } else {
+        toast({
+          title: "Install from your browser",
+          description: "Open the browser menu and choose 'Install app' or 'Add to Home Screen'.",
+        });
+      }
+      onClose();
+      return;
+    }
     if (onAction) {
       onAction(action);
     } else if (action === "settings") {
