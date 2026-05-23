@@ -261,7 +261,8 @@ const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVers
                 </button>
               </div>
             </motion.div>
-          ))}
+          );
+          })}
           {requests.length === 0 && (
             <p className="text-center font-body text-sm text-muted-foreground py-8">
               No prayer requests yet. Be the first to share 🙏
