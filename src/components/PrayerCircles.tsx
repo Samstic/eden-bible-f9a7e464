@@ -120,9 +120,8 @@ const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVers
       .select("*")
       .eq("circle_id", circle.id)
       .order("created_at", { ascending: false });
-    
+
     const reqs = (data || []) as PrayerRequest[];
-    // Load reaction counts in batch
     for (const req of reqs) {
       const { count } = await supabase
         .from("prayer_reactions")
@@ -138,6 +137,18 @@ const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVers
       req.user_reacted = !!myReaction;
     }
     setRequests(reqs);
+
+    // Fetch profiles for avatars
+    const uniqueIds = [...new Set(reqs.map((r) => r.user_id))];
+    if (uniqueIds.length > 0) {
+      const { data: profs } = await supabase
+        .from("profiles")
+        .select("id, username, avatar_url")
+        .in("id", uniqueIds);
+      const map: Record<string, ProfileLite> = {};
+      (profs || []).forEach((p: any) => { map[p.id] = { username: p.username, avatar_url: p.avatar_url }; });
+      setProfiles(map);
+    }
   };
 
   const submitRequest = async () => {
