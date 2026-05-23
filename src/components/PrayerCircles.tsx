@@ -217,18 +217,32 @@ const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVers
 
         {/* Requests */}
         <div className="space-y-3">
-          {requests.map((req) => (
+          {requests.map((req) => {
+            const prof = profiles[req.user_id];
+            const initial = (prof?.username || "?").slice(0, 1).toUpperCase();
+            return (
             <motion.div
               key={req.id}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               className="bg-card border border-border rounded-2xl p-4"
             >
+              <div className="flex items-center gap-2 mb-2">
+                {prof?.avatar_url ? (
+                  <img src={prof.avatar_url} alt="" className="w-7 h-7 rounded-full object-cover border border-border" />
+                ) : (
+                  <div className="w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center text-[11px] font-display">{initial}</div>
+                )}
+                <span className="font-body text-xs text-foreground/80">{prof?.username || "Friend"}</span>
+              </div>
               <p className="font-body text-sm text-foreground mb-2 leading-relaxed">{req.content}</p>
               {req.verse_reference && (
-                <p className="font-body text-xs text-primary flex items-center gap-1 mb-2">
+                <button
+                  onClick={() => onOpenVerse?.(req.verse_reference!)}
+                  className="font-body text-xs text-primary flex items-center gap-1 mb-2 hover:underline"
+                >
                   <BookOpen size={12} /> {req.verse_reference}
-                </p>
+                </button>
               )}
               <div className="flex items-center justify-between">
                 <span className="font-body text-xs text-muted-foreground">
