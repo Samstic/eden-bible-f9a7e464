@@ -30,13 +30,19 @@ interface PrayerRequest {
   user_reacted?: boolean;
 }
 
-const PrayerCircles = ({ onBack }: { onBack: () => void }) => {
+interface ProfileLite {
+  username: string | null;
+  avatar_url: string | null;
+}
+
+const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVerse?: (ref: string) => void }) => {
   const { user } = useAuth();
   const { logActivity } = useActivityLogger();
   const { tryUnlock } = useAchievements();
   const [circles, setCircles] = useState<Circle[]>([]);
   const [selectedCircle, setSelectedCircle] = useState<Circle | null>(null);
   const [requests, setRequests] = useState<PrayerRequest[]>([]);
+  const [profiles, setProfiles] = useState<Record<string, ProfileLite>>({});
   const [showCreate, setShowCreate] = useState(false);
   const [newName, setNewName] = useState("");
   const [newDesc, setNewDesc] = useState("");
