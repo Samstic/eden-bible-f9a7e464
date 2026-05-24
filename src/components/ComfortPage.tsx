@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mood } from "@/data/bibleVerses";
 import MoodSelector from "./MoodSelector";
 import VerseDisplay from "./VerseDisplay";
@@ -16,6 +16,17 @@ const ComfortPage = () => {
   const [feeling, setFeeling] = useState("");
   const [loading, setLoading] = useState(false);
   const [aiReply, setAiReply] = useState<string | null>(null);
+  const debounceRef = useRef<number | null>(null);
+
+  // Auto-search related verses as the user types (debounced)
+  useEffect(() => {
+    if (debounceRef.current) window.clearTimeout(debounceRef.current);
+    if (feeling.trim().length < 8) return;
+    debounceRef.current = window.setTimeout(() => { requestComfort(); }, 1100);
+    return () => { if (debounceRef.current) window.clearTimeout(debounceRef.current); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [feeling]);
+
 
   const requestComfort = async () => {
     const text = feeling.trim();
@@ -33,7 +44,7 @@ const ComfortPage = () => {
           messages: [
             {
               role: "user",
-              content: `I'm feeling this right now: "${text}". Please comfort me. Share 2 relevant Bible verses with references, and a short, gentle interpretation of each. End with a one-sentence prayer.`,
+              content: `I'm feeling this right now: "${text}". Please comfort me. Share 4 relevant Bible verses with references (different books if possible), each followed by a short, gentle 1-2 sentence interpretation. End with a brief one-sentence prayer for me.`,
             },
           ],
         }),

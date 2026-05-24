@@ -51,6 +51,22 @@ export const useActivityLogger = () => {
         icon,
       });
 
+      // 1b. Bump persistent profile counters so progress tracks correctly everywhere
+      if (type === "bible_read" || type === "read") {
+        const { data: p } = await supabase
+          .from("profiles").select("chapters_read").eq("id", user.id).maybeSingle();
+        await supabase.from("profiles")
+          .update({ chapters_read: (p?.chapters_read || 0) + 1, updated_at: new Date().toISOString() })
+          .eq("id", user.id);
+      }
+      if (type === "game_played" || type === "game_won") {
+        const { data: p } = await supabase
+          .from("profiles").select("games_won").eq("id", user.id).maybeSingle();
+        await supabase.from("profiles")
+          .update({ games_won: (p?.games_won || 0) + 1, updated_at: new Date().toISOString() })
+          .eq("id", user.id);
+      }
+
       // 2. Upsert daily_tasks and award manna if task is new
       const taskField = ACTIVITY_TO_TASK[type];
       if (taskField) {

@@ -1,8 +1,7 @@
-import { BibleVerse, Mood, moodEmojis, moodLabels } from "@/data/bibleVerses";
-import { getRandomVerse } from "@/data/bibleVerses";
+import { BibleVerse, Mood, moodEmojis, moodLabels, versesByMood } from "@/data/bibleVerses";
 import { motion } from "framer-motion";
 import { RefreshCw, ArrowLeft, Share2, Sparkles, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
@@ -14,15 +13,28 @@ interface VerseDisplayProps {
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-comfort`;
 
+const shuffle = <T,>(arr: T[]) => [...arr].sort(() => Math.random() - 0.5);
+
 const VerseDisplay = ({ mood, onBack }: VerseDisplayProps) => {
-  const [verse, setVerse] = useState<BibleVerse>(getRandomVerse(mood));
+  const pool = versesByMood[mood] || [];
+  const [verses, setVerses] = useState<BibleVerse[]>(() => shuffle(pool).slice(0, 3));
+  const [verse, setVerse] = useState<BibleVerse>(verses[0] || pool[0]);
   const [aiInterpretation, setAiInterpretation] = useState<string | null>(null);
   const [loadingAi, setLoadingAi] = useState(false);
 
   const handleNewVerse = () => {
-    setVerse(getRandomVerse(mood));
+    const next = shuffle(pool).slice(0, 3);
+    setVerses(next);
+    setVerse(next[0] || pool[0]);
     setAiInterpretation(null);
   };
+
+  // Auto-fetch AI interpretation when verse changes (so users see related verses without clicking)
+  useEffect(() => {
+    fetchInterpretation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verse.reference]);
+
 
   const handleShare = async () => {
     const text = `"${verse.text}" — ${verse.reference}`;
@@ -132,6 +144,27 @@ const VerseDisplay = ({ mood, onBack }: VerseDisplayProps) => {
           </div>
         )}
       </motion.div>
+
+      {/* More related verses you can tap */}
+      {verses.length > 1 && (
+        <div className="mt-5">
+          <p className="font-body text-[11px] uppercase tracking-wider text-muted-foreground mb-2 text-center">
+            More verses for you
+          </p>
+          <div className="grid grid-cols-1 gap-2">
+            {verses.filter((v) => v.reference !== verse.reference).map((v) => (
+              <button
+                key={v.reference}
+                onClick={() => { setVerse(v); setAiInterpretation(null); }}
+                className="text-left bg-card/70 backdrop-blur-sm border border-border rounded-xl p-3 hover:border-primary/40 hover:shadow-soft transition-all"
+              >
+                <p className="font-display text-sm italic text-foreground/90 line-clamp-2">"{v.text}"</p>
+                <p className="font-body text-[11px] text-primary mt-1">— {v.reference}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-3 justify-center mt-6">
         <Button variant="outline" size="lg" onClick={handleNewVerse} className="gap-2 font-body">

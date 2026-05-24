@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
 import { useActivityLogger } from "@/hooks/useActivityLogger";
 import { useAchievements } from "@/hooks/useAchievements";
+import MemberProfileDialog from "./MemberProfileDialog";
 
 interface Circle {
   id: string;
@@ -50,6 +51,7 @@ const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVers
   const [newVerse, setNewVerse] = useState("");
   const [loading, setLoading] = useState(true);
   const [joinCode, setJoinCode] = useState("");
+  const [viewMemberId, setViewMemberId] = useState<string | null>(null);
 
   useEffect(() => { loadCircles(); }, []);
 
@@ -227,14 +229,17 @@ const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVers
               animate={{ opacity: 1, y: 0 }}
               className="bg-card border border-border rounded-2xl p-4"
             >
-              <div className="flex items-center gap-2 mb-2">
+              <button
+                onClick={() => setViewMemberId(req.user_id)}
+                className="flex items-center gap-2 mb-2 group"
+              >
                 {prof?.avatar_url ? (
-                  <img src={prof.avatar_url} alt="" className="w-7 h-7 rounded-full object-cover border border-border" />
+                  <img src={prof.avatar_url} alt="" className="w-7 h-7 rounded-full object-cover border border-border group-hover:border-primary transition-colors" />
                 ) : (
-                  <div className="w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center text-[11px] font-display">{initial}</div>
+                  <div className="w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center text-[11px] font-display group-hover:bg-primary/25 transition-colors">{initial}</div>
                 )}
-                <span className="font-body text-xs text-foreground/80">{prof?.username || "Friend"}</span>
-              </div>
+                <span className="font-body text-xs text-foreground/80 group-hover:text-primary transition-colors">{prof?.username || "Friend"}</span>
+              </button>
               <p className="font-body text-sm text-foreground mb-2 leading-relaxed">{req.content}</p>
               {req.verse_reference && (
                 <button
@@ -269,6 +274,7 @@ const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVers
             </p>
           )}
         </div>
+        <MemberProfileDialog userId={viewMemberId} onClose={() => setViewMemberId(null)} />
       </motion.div>
     );
   }
