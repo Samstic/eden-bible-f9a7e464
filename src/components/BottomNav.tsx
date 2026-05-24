@@ -67,7 +67,17 @@ const BottomNav = ({ active, onChange }: BottomNavProps) => {
   const aiActive = active === "ai";
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 safe-area-bottom pointer-events-none">
-      <div className="mx-3 mb-3 pointer-events-auto rounded-[1.75rem] glass shadow-elevated relative">
+      <div
+        className="mx-3 mb-3 pointer-events-auto rounded-[1.75rem] shadow-elevated relative
+                   bg-[linear-gradient(180deg,hsl(40_60%_99%/0.92),hsl(40_45%_96%/0.86))]
+                   border border-[hsl(40_55%_60%/0.35)]
+                   backdrop-blur-xl backdrop-saturate-150
+                   dark:bg-[linear-gradient(180deg,hsl(25_28%_12%/0.78),hsl(25_30%_8%/0.7))]
+                   dark:border-[hsl(40_60%_55%/0.18)]
+                   before:absolute before:inset-0 before:rounded-[1.75rem] before:pointer-events-none
+                   before:bg-[radial-gradient(ellipse_at_top,hsl(40_90%_60%/0.18),transparent_60%)]
+                   dark:before:bg-[radial-gradient(ellipse_at_top,hsl(40_85%_55%/0.12),transparent_60%)]"
+      >
         <div className="flex items-end justify-around max-w-lg mx-auto py-2 px-2 relative">
           {leftTabs.map((t) => (
             <SmallTab key={t.id} {...t} Icon={t.icon} isActive={active === t.id} onClick={() => onChange(t.id)} />
