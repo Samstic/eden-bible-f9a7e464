@@ -274,6 +274,7 @@ const PrayerCircles = ({ onBack, onOpenVerse }: { onBack: () => void; onOpenVers
             </p>
           )}
         </div>
+        <MemberProfileDialog userId={viewMemberId} onClose={() => setViewMemberId(null)} />
       </motion.div>
     );
   }
