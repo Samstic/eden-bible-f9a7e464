@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mood } from "@/data/bibleVerses";
 import MoodSelector from "./MoodSelector";
 import VerseDisplay from "./VerseDisplay";
