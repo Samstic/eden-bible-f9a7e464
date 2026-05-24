@@ -145,6 +145,27 @@ const VerseDisplay = ({ mood, onBack }: VerseDisplayProps) => {
         )}
       </motion.div>
 
+      {/* More related verses you can tap */}
+      {verses.length > 1 && (
+        <div className="mt-5">
+          <p className="font-body text-[11px] uppercase tracking-wider text-muted-foreground mb-2 text-center">
+            More verses for you
+          </p>
+          <div className="grid grid-cols-1 gap-2">
+            {verses.filter((v) => v.reference !== verse.reference).map((v) => (
+              <button
+                key={v.reference}
+                onClick={() => { setVerse(v); setAiInterpretation(null); }}
+                className="text-left bg-card/70 backdrop-blur-sm border border-border rounded-xl p-3 hover:border-primary/40 hover:shadow-soft transition-all"
+              >
+                <p className="font-display text-sm italic text-foreground/90 line-clamp-2">"{v.text}"</p>
+                <p className="font-body text-[11px] text-primary mt-1">— {v.reference}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="flex flex-wrap gap-3 justify-center mt-6">
         <Button variant="outline" size="lg" onClick={handleNewVerse} className="gap-2 font-body">
           <RefreshCw size={16} />
