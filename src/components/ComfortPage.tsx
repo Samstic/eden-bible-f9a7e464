@@ -44,7 +44,7 @@ const ComfortPage = () => {
           messages: [
             {
               role: "user",
-              content: `I'm feeling this right now: "${text}". Please comfort me. Share 2 relevant Bible verses with references, and a short, gentle interpretation of each. End with a one-sentence prayer.`,
+              content: `I'm feeling this right now: "${text}". Please comfort me. Share 4 relevant Bible verses with references (different books if possible), each followed by a short, gentle 1-2 sentence interpretation. End with a brief one-sentence prayer for me.`,
             },
           ],
         }),
