@@ -51,6 +51,10 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "home-summary": {
+          DEFAULT: "hsl(var(--home-summary))",
+          foreground: "hsl(var(--home-summary-foreground))",
+        },
         warm: {
           glow: "hsl(var(--warm-glow))",
           deep: "hsl(var(--warm-deep))",

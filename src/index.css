@@ -13,6 +13,9 @@
     --card: 40 45% 98%;
     --card-foreground: 25 22% 13%;
 
+    --home-summary: 0 0% 100%;
+    --home-summary-foreground: 25 22% 13%;
+
     --popover: 40 45% 98%;
     --popover-foreground: 25 22% 13%;
 
@@ -90,6 +93,9 @@
 
     --card: 25 25% 11%;
     --card-foreground: 38 35% 92%;
+
+    --home-summary: 25 32% 6%;
+    --home-summary-foreground: 38 35% 92%;
 
     --popover: 25 25% 11%;
     --popover-foreground: 38 35% 92%;
