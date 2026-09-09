@@ -159,7 +159,7 @@ const HomeDashboard = ({ onNavigate, onOpenAIChat, onOpenPrayerCircles, onOpenLe
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-navy text-primary-foreground p-6 shadow-navy"
+        className="relative overflow-hidden rounded-3xl bg-home-summary text-home-summary-foreground p-6 shadow-navy"
       >
         {/* ornament + glow layers */}
         <div className="absolute inset-0 pattern-ornament opacity-60 pointer-events-none" />
@@ -169,11 +169,11 @@ const HomeDashboard = ({ onNavigate, onOpenAIChat, onOpenPrayerCircles, onOpenLe
 
         <div className="relative">
           <p className="font-body text-[11px] uppercase tracking-[0.18em] text-primary/90 mb-1.5">Eden Bible</p>
-          <h2 className="font-display text-3xl text-primary-foreground/95 mb-1 leading-tight">{greeting}</h2>
-          <p className="font-body text-sm text-primary-foreground/70">A peaceful word awaits you today.</p>
+          <h2 className="font-display text-3xl text-home-summary-foreground mb-1 leading-tight">{greeting}</h2>
+          <p className="font-body text-sm text-home-summary-foreground/70">A peaceful word awaits you today.</p>
 
           {/* Embedded 4 trackers */}
-          <div className="grid grid-cols-4 gap-3 mt-5 pt-5 border-t border-white/15">
+          <div className="grid grid-cols-4 gap-3 mt-5 pt-5 border-t border-primary/20">
             {statCards.map((stat, i) => (
               <motion.div
                 key={stat.label}
