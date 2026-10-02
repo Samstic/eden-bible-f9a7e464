@@ -17,7 +17,6 @@ import PrayerCircles from "@/components/PrayerCircles";
 import ProfilePage from "@/components/ProfilePage";
 import AdminDashboard from "@/components/AdminDashboard";
 import LeaderboardPage from "@/components/LeaderboardPage";
-import Paywall from "@/components/Paywall";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserPlan } from "@/hooks/useUserPlan";
 import { motion, AnimatePresence } from "framer-motion";
@@ -63,10 +62,6 @@ const Index = () => {
     return <AuthPage />;
   }
 
-  // Show paywall for authenticated free users (not admin, not guest)
-  if (user && !isGuest && !hasAccess) {
-    return <Paywall onUnlocked={refresh} />;
-  }
 
   const handleOpenSettings = () => {
     setShowSettings(true);
