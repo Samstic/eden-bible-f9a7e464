@@ -37,7 +37,7 @@ const tabSwitch = {
 
 const Index = () => {
   const { user, loading, signOut, isGuest, requireAuth } = useAuth();
-  const { hasAccess, isPro, isAdmin, loading: planLoading, refresh } = useUserPlan();
+  const { isPro, isAdmin, loading: planLoading } = useUserPlan();
   const [tab, setTab] = useState<AppTab>("home");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
