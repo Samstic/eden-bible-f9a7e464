@@ -17,7 +17,6 @@ import PrayerCircles from "@/components/PrayerCircles";
 import ProfilePage from "@/components/ProfilePage";
 import AdminDashboard from "@/components/AdminDashboard";
 import LeaderboardPage from "@/components/LeaderboardPage";
-import Paywall from "@/components/Paywall";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserPlan } from "@/hooks/useUserPlan";
 import { motion, AnimatePresence } from "framer-motion";
@@ -38,7 +37,7 @@ const tabSwitch = {
 
 const Index = () => {
   const { user, loading, signOut, isGuest, requireAuth } = useAuth();
-  const { hasAccess, isPro, isAdmin, loading: planLoading, refresh } = useUserPlan();
+  const { isPro, isAdmin, loading: planLoading } = useUserPlan();
   const [tab, setTab] = useState<AppTab>("home");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
@@ -63,10 +62,6 @@ const Index = () => {
     return <AuthPage />;
   }
 
-  // Show paywall for authenticated free users (not admin, not guest)
-  if (user && !isGuest && !hasAccess) {
-    return <Paywall onUnlocked={refresh} />;
-  }
 
   const handleOpenSettings = () => {
     setShowSettings(true);
