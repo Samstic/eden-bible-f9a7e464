@@ -661,6 +661,23 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      current_user_circle_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      get_public_leaderboard: {
+        Args: { p_rank_filter?: string; p_view_mode?: string }
+        Returns: {
+          current_rank: string
+          games_played: number
+          is_bot: boolean
+          last_week_rank: string
+          total_manna: number
+          user_id: string
+          username: string
+          weekly_manna: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

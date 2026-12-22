@@ -5,7 +5,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface LeaderboardEntry {
-  id: string;
   user_id: string;
   username: string;
   is_bot: boolean;
@@ -64,18 +63,14 @@ const LeaderboardPage = ({ onBack }: LeaderboardPageProps) => {
   const [userPosition, setUserPosition] = useState<number | null>(null);
 
   const fetchLeaderboard = async () => {
-    const sortCol = viewMode === "weekly" ? "weekly_manna" : "total_manna";
-    let query = supabase
-      .from("leaderboard_entries")
-      .select("*")
-      .order(sortCol, { ascending: false })
-      .limit(100);
-
-    if (rankFilter !== "all") {
-      query = query.eq("current_rank", rankFilter);
-    }
-
-    const { data } = await query;
+    const leaderboardRpc = supabase.rpc as unknown as (
+      functionName: string,
+      params: { p_view_mode: ViewMode; p_rank_filter: string },
+    ) => PromiseLike<{ data: LeaderboardEntry[] | null; error: unknown }>;
+    const { data } = await leaderboardRpc("get_public_leaderboard", {
+      p_view_mode: viewMode,
+      p_rank_filter: rankFilter,
+    });
     if (data) {
       setEntries(data as LeaderboardEntry[]);
       if (user) {
@@ -244,7 +239,7 @@ const LeaderboardPage = ({ onBack }: LeaderboardPageProps) => {
               const manna = viewMode === "weekly" ? entry.weekly_manna : entry.total_manna;
               return (
                 <motion.div
-                  key={entry.id}
+                  key={entry.user_id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(i * 0.03, 0.5) }}
